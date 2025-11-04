@@ -6,23 +6,20 @@ using System.Threading.Tasks;
 
 namespace Employee
 {
-    public class SalariedEmployee : Employee
-
+    public class SalaryEmployee : Employee
     {
         public decimal WeeklySalary { get; set; }
-        public SalariedEmployee(string fName, string lName, string ssn, decimal weeklySalary)
-            : base(fName, lName, ssn)
+        public SalaryEmployee(string firstName, string lastName, string socialSecurityNumber, decimal weeklySalary)
+            : base(firstName, lastName, socialSecurityNumber)
         {
             WeeklySalary = weeklySalary;
         }
-        public override decimal Earnings()
-        {
-            return WeeklySalary;
-        }
+        public override decimal Earnings() => WeeklySalary;
+
         public override string ToString()
         {
-            return $"Salaried Employee: {base.ToString()}\n" +
-                   $"Weekly Salary: {WeeklySalary:C}";
+            return $"Salary Employee: {base.ToString()}" +
+                   $"\nWeekly Salary: {WeeklySalary:C}";
         }
     }
 }

@@ -1,25 +1,17 @@
-﻿using System;
-using Employee;
-
-namespace EmployeeDemo
+namespace Employee
 {
-    class Program
+    internal static class Program
     {
-        static void Main(string[] args)
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
         {
-            Employee[] employees = new Employee[3]
-            {
-                    new SalariedEmployee { WeeklySalary = 800.00M },
-                    new HourlyEmployee { HourlyWage = 20.00M, HoursWorked = 45 },
-                    new CommissionEmployee { Sales = 5000.00M, CommissionRate = 0.10M }
-            };
-
-            foreach (Employee emp in employees)
-            {
-                Console.WriteLine(emp);
-                Console.WriteLine($"Earnings: {emp.Earnings():C}\n");
-                Console.WriteLine(new string('-', 40));
-            }
+            // To customize application configuration such as set high DPI settings or default font,
+            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
+            Application.Run(new Form1());
         }
     }
 }

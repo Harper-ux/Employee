@@ -1,20 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Employee
 {
-    public partial class Employee : Form
+    public abstract class Employee
     {
-        public Employee()
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string SSN { get; set; }
+
+        public Employee (string firstName, string lastName, string sSN)
         {
-            InitializeComponent();
+            FirstName = firstName;
+            LastName = lastName;
+            SSN = sSN;
         }
+        public abstract decimal Earnings();
+
+        public override string ToString()
+        {
+            return $"{FirstName} {LastName}\nSSN: {SSN}";
+        }
+
     }
 }
